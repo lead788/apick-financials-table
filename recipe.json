@@ -1,0 +1,84 @@
+{
+  "id": "apick-financials-table",
+  "bin": "financials-table",
+  "title": "재무제표 계정 표",
+  "description": "고유번호와 사업연도로 재무제표 계정과목을 내려받아 계정·당기·전기 금액 표로 만듭니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "trim"
+  },
+  "options": [
+    {
+      "name": "year",
+      "help": "사업연도(YYYY)",
+      "required": true
+    },
+    {
+      "name": "report",
+      "help": "보고서 코드",
+      "default": "11011"
+    },
+    {
+      "name": "fs",
+      "help": "재무제표 구분 (CFS 연결, OFS 별도)",
+      "default": "CFS"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/dart_financials",
+      "params": {
+        "corpCode": "{input}",
+        "bsnsYear": "{opt.year}",
+        "reprtCode": "{opt.report}",
+        "fsDiv": "{opt.fs}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "재무제표",
+      "path": [
+        "sj_nm",
+        "sjNm"
+      ]
+    },
+    {
+      "name": "계정",
+      "path": [
+        "account_nm",
+        "accountNm"
+      ]
+    },
+    {
+      "name": "당기",
+      "path": [
+        "thstrm_amount",
+        "thstrmAmount"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "전기",
+      "path": [
+        "frmtrm_amount",
+        "frmtrmAmount"
+      ],
+      "fmt": "won"
+    }
+  ],
+  "rows": {
+    "path": [
+      "items"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "재무제표",
+      "title": "재무제표별 행"
+    }
+  ]
+}

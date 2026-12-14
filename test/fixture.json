@@ -1,0 +1,60 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "00126380"
+  ],
+  "sampleOptions": {
+    "year": "2025"
+  },
+  "mock": {
+    "/rest/dart_financials": {
+      "items": [
+        {
+          "sj_nm": "재무상태표",
+          "account_nm": "자산총계",
+          "thstrm_amount": "420000000000",
+          "frmtrm_amount": "390000000000"
+        },
+        {
+          "sj_nm": "손익계산서",
+          "account_nm": "영업이익",
+          "thstrm_amount": "25000000000",
+          "frmtrm_amount": "22000000000"
+        }
+      ],
+      "cost": 50
+    }
+  },
+  "expect": {
+    "계정": "자산총계",
+    "당기": "420,000,000,000"
+  },
+  "expectedRows": [
+    {
+      "입력값": "00126380",
+      "재무제표": "재무상태표",
+      "계정": "자산총계",
+      "당기": "420,000,000,000",
+      "전기": "390,000,000,000",
+      "처리상태": "완료"
+    },
+    {
+      "입력값": "00126380",
+      "재무제표": "손익계산서",
+      "계정": "영업이익",
+      "당기": "25,000,000,000",
+      "전기": "22,000,000,000",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/dart_financials"
+  ],
+  "expectedFirstParams": {
+    "corpCode": "00126380",
+    "bsnsYear": "2025",
+    "reprtCode": "11011",
+    "fsDiv": "CFS"
+  }
+}
