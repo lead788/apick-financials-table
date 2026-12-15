@@ -1,8 +1,8 @@
 {
   "id": "apick-financials-table",
   "bin": "financials-table",
-  "title": "재무제표 계정 표",
-  "description": "고유번호와 사업연도로 재무제표 계정과목을 내려받아 계정·당기·전기 금액 표로 만듭니다.",
+  "title": "주요 재무 계정 표",
+  "description": "고유번호와 사업연도로 금액이 큰 주요 재무 계정(자산총계·매출 등)을 계정·금액 표로 만듭니다.",
   "usage": "<파일.txt|값...>",
   "input": {
     "type": "lines",
@@ -39,46 +39,23 @@
   ],
   "columns": [
     {
-      "name": "재무제표",
-      "path": [
-        "sj_nm",
-        "sjNm"
-      ]
-    },
-    {
       "name": "계정",
       "path": [
-        "account_nm",
-        "accountNm"
+        "name"
       ]
     },
     {
-      "name": "당기",
+      "name": "금액",
       "path": [
-        "thstrm_amount",
-        "thstrmAmount"
-      ],
-      "fmt": "won"
-    },
-    {
-      "name": "전기",
-      "path": [
-        "frmtrm_amount",
-        "frmtrmAmount"
+        "amount"
       ],
       "fmt": "won"
     }
   ],
   "rows": {
     "path": [
-      "items"
+      "distribution.top_accounts"
     ]
   },
-  "summary": [
-    {
-      "type": "count_by",
-      "col": "재무제표",
-      "title": "재무제표별 행"
-    }
-  ]
+  "summary": []
 }
